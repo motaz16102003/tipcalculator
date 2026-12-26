@@ -48,8 +48,8 @@ fun App() {
         Arrangement.spacedBy(16.dp)
     ) {
         Text("Calculate Tip", style = MaterialTheme.typography.headlineSmall)
-        NumberField("Bill Amount", bill, ImeAction.Next) { bill = it }
-        NumberField("Tip Percentage", percent, ImeAction.Done) { percent = it }
+        NumberField("Bill Amount", R.drawable.money, bill, ImeAction.Next) { bill = it }
+        NumberField("Tip Percentage", R.drawable.percent, percent, ImeAction.Done) { percent = it }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("Round up tip?", Modifier.weight(1f))
             Switch(checked = roundUp, onCheckedChange = { roundUp = it })
@@ -59,8 +59,9 @@ fun App() {
 }
 
 @Composable
-fun NumberField(label: String, value: String, action: ImeAction, onChange: (String) -> Unit) {
-    OutlinedTextField(
+fun NumberField(label: String, @DrawableRes icon: Int, value: String, action: ImeAction, onChange: (String) -> Unit) {
+    TextField(
+        leadingIcon = { Icon(painterResource(icon), null, Modifier.size(24.dp)) },
         value = value,
         onValueChange = onChange,
         label = { Text(label) },
